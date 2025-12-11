@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chocolate — Taste the Joy</title>
+  <meta name="description" content="Handcrafted chocolates, recipes, and gifts. Taste the Joy." />
+  <link rel="icon" href="data:," />
+  <style>
+    :root{
+      --bg:#fff7f5;
+      --card:#fff;
+      --accent:#4b2e2b; /* dark cocoa */
+      --accent-2:#b76e79; /* pink cocoa */
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.6);
+      --radius:16px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:var(--accent);}
+    .container{max-width:1100px;margin:40px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#4b2e2b,#8b4b3a);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(75,46,43,0.12)}
+    nav a{margin-left:18px;text-decoration:none;color:var(--accent);font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero-card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 14px 30px rgba(75,46,43,0.06)}
+    h1{margin:0;font-size:36px;line-height:1.02}
+    p.lead{color:var(--muted);margin-top:12px}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}
+    .btn.ghost{background:transparent;border:2px solid rgba(75,46,43,0.08);color:var(--accent);font-weight:700}
+
+    /* Product list */
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+    .card{background:var(--card);padding:16px;border-radius:14px;box-shadow:0 8px 20px rgba(75,46,43,0.04);display:flex;flex-direction:column}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .card h3{margin:10px 0 6px}
+    .price{font-weight:800;color:var(--accent-2)}
+    .tags{font-size:13px;color:var(--muted)}
+
+    /* Recipes + About */
+    .grid-2{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:28px}
+    .recipe-list{display:flex;flex-direction:column;gap:12px}
+    .recipe{background:linear-gradient(180deg, #fff, var(--glass));padding:12px;border-radius:12px;border:1px solid rgba(75,46,43,0.03)}
+
+    footer{margin-top:48px;padding:18px;text-align:center;color:var(--muted)}
+
+    /* small screens */
+    @media (max-width:860px){
+      .hero{grid-template-columns:1fr;}
+      .grid-2{grid-template-columns:1fr}
+    }
+
+    /* utility */
+    .badge{background:#fff6f7;padding:6px 10px;border-radius:999px;font-weight:700;color:var(--accent)}
+    .center{display:flex;align-items:center;justify-content:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Ch</div>
+        <div>
+          <div style="font-weight:800">ChocoSense</div>
+          <div style="font-size:12px;color:var(--muted)">Handcrafted chocolates & recipes</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="badge">New — Winter Collection</div>
+        <h1>Velvety hand-crafted chocolate — made with love.</h1>
+        <p class="lead">Single-origin cocoa, small-batch conching, and playful flavours. Boxes for gifting, bars for snacking, and recipes to make at home.</p>
+        <div class="cta">
+          <a class="btn" href="#products">Shop bestsellers</a>
+          <a class="btn ghost" href="#recipes">See recipes</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="flex:1">
+            <strong>Featured</strong>
+            <div style="color:var(--muted);font-size:13px">Dark Caramel Crunch — 72% cocoa</div>
+          </div>
+          <div style="width:120px;text-align:right">
+            <div style="font-weight:800">₹450</div>
+            <div style="font-size:12px;color:var(--muted)">100g</div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div style="background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 12px 30px rgba(75,46,43,0.06);width:360px;max-width:100%">
+          <img src="https://images.unsplash.com/photo-1604908177522-0a9c3cfb6a36?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="chocolate bar" style="width:100%;border-radius:12px;height:220px;object-fit:cover;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">Dark Caramel Crunch</div>
+              <div style="font-size:13px;color:var(--muted)">72% single-origin</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:900;color:var(--accent-2)">₹450</div>
+              <div style="font-size:12px;color:var(--muted)">Add to cart</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="products">
+      <h2 style="margin-top:34px">Popular picks</h2>
+      <div class="products">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" alt="chocolate truffles">
+          <h3>Salted Chocolate Truffles</h3>
+          <div class="tags">Rich · Soft · Gift box</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="price">₹650</div>
+            <a class="btn" href="#">Buy</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1506084868230-bb9d95c24759?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl" alt="chocolate bars">
+          <h3>Single Origin 85%</h3>
+          <div class="tags">Bitter · Intense · Cocoa-forward</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="price">₹520</div>
+            <a class="btn" href="#">Buy</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop" alt="hazelnut chocolate">
+          <h3>Hazelnut Crunch Bar</h3>
+          <div class="tags">Nutty · Crunchy · Kid favourite</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="price">₹480</div>
+            <a class="btn" href="#">Buy</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="recipes" class="grid-2">
+      <div>
+        <h2>Quick homemade ideas</h2>
+        <div class="recipe-list">
+          <div class="recipe">
+            <strong>1. Chocolate Mug Cake — 2 minutes</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Mix 4 tbsp flour, 2 tbsp cocoa, 2 tbsp sugar, 1 egg, 3 tbsp milk, 2 tbsp oil. Microwave 1.5–2 mins.</div>
+          </div>
+
+          <div class="recipe">
+            <strong>2. Chocolate Bark</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Melt chocolate, spread on tray, top with nuts/dried fruits, cool & break into pieces.</div>
+          </div>
+
+          <div class="recipe">
+            <strong>3. Hot Cocoa for two</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Heat milk, whisk in cocoa powder and a spoon of sugar; top with whipped cream.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside id="about" style="background:var(--card);padding:18px;border-radius:12px">
+        <h3>About ChocoSense</h3>
+        <p style="color:var(--muted)">We craft small-batch chocolates using ethically-sourced cocoa. Each bar is tested for flavour and texture so you get the best bite every time.</p>
+        <div style="margin-top:12px">
+          <strong>Gift Boxes</strong>
+          <div style="font-size:13px;color:var(--muted)">Curated selections for birthdays, anniversaries and corporate gifting.</div>
+        </div>
+
+        <div style="margin-top:14px">
+          <strong>Visit</strong>
+          <div style="font-size:13px;color:var(--muted)">Pop-up stores in Mumbai & Bengaluru — check Instagram for dates.</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div style="margin-bottom:8px">© 2025 ChocoSense — Made with cocoa ❤️</div>
+      <div style="font-size:13px;color:var(--muted)">Design: clean · responsive · single-file HTML</div>
+    </footer>
+  </div>
+
+  <script>
+    // small enhancement: keyboard shortcut (g) to focus products
+    document.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase()==='g'){
+        const el = document.getElementById('products');
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  </script>
+</body>
+</html>
